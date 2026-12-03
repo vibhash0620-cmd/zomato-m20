@@ -1,0 +1,19 @@
+.env
+web/.env.local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/
+
+# Next.js
+web/node_modules/
+web/.next/
+web/out/
+
+# Processed dataset cache (Phase 1). Keep the folder via data/.gitkeep.
+data/*
+!data/.gitkeep
