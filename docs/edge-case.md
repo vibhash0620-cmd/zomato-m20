@@ -235,7 +235,7 @@ Locked in Phase 2 by `src/models/preferences.py`, `src/filtering/candidate_filte
 
 Locked in `src/llm/` and the mocked parser/ranker tests.
 
-1. **Provider is Groq** via the OpenAI-compatible endpoint (`GROQ_API_KEY`, `GROQ_MODEL`, default `llama-3.3-70b-versatile`).
+1. **Provider is Groq** via the OpenAI-compatible endpoint (`GROQ_API_KEY`, `GROQ_MODEL`, default `openai/gpt-oss-120b`).
 2. **Hallucinated names are dropped.** Display cuisine / rating / cost always come from the candidate record.
 3. **Duplicates are removed; results are capped at `top_k`.** Ranks are renumbered 1..n.
 4. **LLM transport/parse/auth failure** returns deterministic rating/votes fallback with `used_fallback=True` and does not crash.

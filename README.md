@@ -28,7 +28,7 @@ Tunables in `.env`:
 |---|---|---|
 | `GROQ_API_KEY` | _(empty)_ | Groq API key from https://console.groq.com |
 | `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible Groq endpoint |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Chat model used for rank + explain |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Chat model used for rank + explain |
 | `LLM_TIMEOUT_SECONDS` | 30 | Per-request timeout |
 | `LLM_MAX_RETRIES` | 2 | Retries for timeout / 429 / 5xx |
 | `TOP_N` | 20 | Candidates sent to the LLM |

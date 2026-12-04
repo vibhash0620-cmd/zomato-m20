@@ -132,7 +132,7 @@ Optional `runtime.txt` if you need a pinned Python (e.g. `3.12`).
 |---|---|---|
 | `GROQ_API_KEY` | **Yes** | From Groq console |
 | `GROQ_BASE_URL` | No | Default `https://api.groq.com/openai/v1` |
-| `GROQ_MODEL` | No | Default `llama-3.3-70b-versatile` |
+| `GROQ_MODEL` | No | Default `openai/gpt-oss-120b` |
 | `LLM_TIMEOUT_SECONDS` | No | Default `30` |
 | `LLM_MAX_RETRIES` | No | Default `2` |
 | `TOP_N` | No | Default `20` |

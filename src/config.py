@@ -11,7 +11,8 @@ load_dotenv()
 
 # Groq exposes an OpenAI-compatible chat completions API.
 DEFAULT_GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+# llama-3.3-70b-versatile was shut down for free/dev tiers (2026-08-16).
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 
 # Local Next.js defaults. Production Vercel origins should be added via CORS_ORIGINS.
 DEFAULT_CORS_ORIGINS: tuple[str, ...] = (
