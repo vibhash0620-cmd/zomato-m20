@@ -48,6 +48,15 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.get("/")
+    def root() -> dict[str, object]:
+        return {
+            "service": "bitemind-api",
+            "status": "ok",
+            "docs": "/docs",
+            "endpoints": ["/health", "/catalog", "/recommend"],
+        }
+
     @app.get("/health", response_model=HealthResponse)
     def health() -> HealthResponse:
         return HealthResponse()
