@@ -1,11 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Hide Next.js dev chrome (ISR/static indicator) — not part of BiteMind UI.
-  devIndicators: {
-    appIsrStatus: false,
-    buildActivity: false,
-  },
+  // Intentionally minimal — keep BiteMind UI free of Next.js chrome.
 };
 
 export default nextConfig;
