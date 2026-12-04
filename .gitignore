@@ -17,3 +17,6 @@ web/out/
 # Processed dataset cache (Phase 1). Keep the folder via data/.gitkeep.
 data/*
 !data/.gitkeep
+
+# Vercel CLI link metadata
+.vercel

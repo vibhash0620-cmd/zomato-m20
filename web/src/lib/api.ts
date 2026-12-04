@@ -5,11 +5,18 @@ import type {
   RecommendResponse,
 } from "./types";
 
-const DEFAULT_BASE = "http://127.0.0.1:8000";
+const LOCAL_BASE = "http://127.0.0.1:8000";
+/** Public Railway FastAPI used by Vercel when NEXT_PUBLIC_API_BASE_URL is unset. */
+const PRODUCTION_BASE =
+  "https://zomato-m1-production-b1e603e2.up.railway.app";
 
 export function apiBaseUrl(): string {
   const raw = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
-  return (raw || DEFAULT_BASE).replace(/\/$/, "");
+  if (raw) return raw.replace(/\/$/, "");
+  if (process.env.VERCEL || process.env.NODE_ENV === "production") {
+    return PRODUCTION_BASE;
+  }
+  return LOCAL_BASE;
 }
 
 export class ApiError extends Error {
@@ -56,10 +63,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
-    throw new ApiError(
-      0,
-      `Could not reach BiteMind API at ${apiBaseUrl()}. Is FastAPI running on port 8000?`,
-    );
+    const base = apiBaseUrl();
+    const hint = /127\.0\.0\.1|localhost/.test(base)
+      ? "Is FastAPI running on port 8000?"
+      : "Check NEXT_PUBLIC_API_BASE_URL and that the API is online.";
+    throw new ApiError(0, `Could not reach BiteMind API at ${base}. ${hint}`);
   }
 
   if (!response.ok) {
